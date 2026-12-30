@@ -2,10 +2,16 @@
 
 A Zotero plugin that finds missing PDFs already on your computer, using [Everything](https://www.voidtools.com/).
 
+![Matches with a page preview](screenshots/preview.png)
+
 Right-click selected items:
 
 - **Find PDF with Everything** shows each paper next to the PDF it found, with a preview, and imports the ones you confirm. If an item already has a PDF, it checks that first and offers to replace it when it belongs to another paper. Hover over a thumbnail to fan out its pages, or click one to read it full size. If there are several matches you can switch between them, and papers that aren't on your computer can be passed to Zotero's own online full-text search. Your original files stay where they are.
 - **Check Attached PDF** shows the PDF attached to each paper and points out the ones that don't seem to belong. It can then look for the right PDF and replace the wrong one, which moves to the paper it belongs to or to Zotero's trash. Nothing changes until you confirm.
+
+![A PDF attached to the wrong paper](screenshots/check.png)
+
+The papers shown are open access, from PLOS.
 
 ## Install
 
