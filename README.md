@@ -15,7 +15,7 @@ The papers shown are open access, from PLOS.
 
 ## Install
 
-Requires Windows, Zotero 10, and Everything running (not the Lite version).
+Requires Windows, Zotero 10 or 11, and Everything running (not the Lite version).
 
 Download `everything-pdf.xpi` from Releases and drag it into Tools → Plugins in Zotero. In Firefox, right-click the file and choose Save Link As.
 

@@ -310,6 +310,7 @@ function openViewer({ win, box, el, drawPage }, match, number) {
 		position.textContent = `${number} of ${total}`;
 		previous.disabled = number == 1;
 		next.disabled = number == total;
+		viewer.focus({ focusVisible: false });
 		for (let width of [800, 1600]) {
 			let src = await drawPage(match, current, () => viewer.isConnected && number == current, width);
 			if (src && number == current) image.src = src;
@@ -318,7 +319,6 @@ function openViewer({ win, box, el, drawPage }, match, number) {
 	let close = () => {
 		viewer.remove();
 		behind.forEach(node => node.inert = false);
-		box.oncancel = null;
 		focused?.focus({ focusVisible: false });
 	};
 	let previous = el("button", { className: "arrow", textContent: "‹", title: "Previous page", onclick: () => turn(-1) });
@@ -328,9 +328,9 @@ function openViewer({ win, box, el, drawPage }, match, number) {
 	viewer.onclick = ({ target }) => { if (target == viewer) close(); };
 	viewer.onkeydown = (event) => {
 		let step = { ArrowLeft: -1, ArrowUp: -1, PageUp: -1, ArrowRight: 1, ArrowDown: 1, PageDown: 1 }[event.key];
-		if (!step) return;
+		if (!step && event.key != "Escape") return;
 		event.preventDefault();
-		turn(step);
+		step ? turn(step) : close();
 	};
 	viewer.onwheel = (event) => {
 		event.preventDefault();
@@ -338,13 +338,8 @@ function openViewer({ win, box, el, drawPage }, match, number) {
 		turned = Date.now();
 		turn(Math.sign(event.deltaY));
 	};
-	box.oncancel = (event) => {
-		event.preventDefault();
-		close();
-	};
 	behind.forEach(node => node.inert = true);
 	box.append(viewer);
-	viewer.focus({ focusVisible: false });
 	turn(0);
 }
 
@@ -642,6 +637,7 @@ function onMainWindowLoad({ window: win }) {
 		menu.id = id;
 		menu.className = "menuitem-iconic";
 		menu.style.listStyleImage = `url("${icon}")`;
+		menu.style.setProperty("--menuitem-icon", `url("${icon}")`);
 		menu.setAttribute("label", label);
 		menu.addEventListener("command", () => run(win, command));
 		win.document.getElementById("zotero-itemmenu").append(menu);
