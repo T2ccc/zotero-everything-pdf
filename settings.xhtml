@@ -1,0 +1,23 @@
+<vbox>
+	<groupbox>
+		<label><html:h2>Folders to skip</html:h2></label>
+		<description>PDFs in these folders are never read or suggested. One folder per line.</description>
+		<html:textarea rows="5" spellcheck="false" placeholder="D:\Private" style="width: 100%; box-sizing: border-box; resize: vertical;"
+			preference="extensions.zotero.everythingPDF.skipFolders"/>
+	</groupbox>
+	<groupbox>
+		<label><html:h2>Largest file to read</html:h2></label>
+		<hbox align="center">
+			<html:input type="number" min="1" style="width: 6em;" preference="extensions.zotero.everythingPDF.maxSize"/>
+			<label>MB</label>
+		</hbox>
+		<description>Raise this to include scanned books. Large files take longer to read.</description>
+	</groupbox>
+	<groupbox>
+		<label><html:h2>Log</html:h2></label>
+		<checkbox label="Keep a log of imported, replaced, moved and trashed PDFs" preference="extensions.zotero.everythingPDF.log"/>
+		<hbox>
+			<button label="Open Log" oncommand="Zotero.launchFile(PathUtils.join(Zotero.DataDirectory.dir, 'everything-pdf.log'))"/>
+		</hbox>
+	</groupbox>
+</vbox>
