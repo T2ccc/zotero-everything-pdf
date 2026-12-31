@@ -1,5 +1,7 @@
 # Everything PDF
 
+[![Listed in Zotero Chinese](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+
 A Zotero plugin that finds missing PDFs already on your computer, using [Everything](https://www.voidtools.com/).
 
 ![Matches with a page preview](screenshots/preview.png)
