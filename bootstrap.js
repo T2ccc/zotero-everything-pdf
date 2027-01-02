@@ -617,7 +617,8 @@ async function run(win, command) {
 	let message;
 	try {
 		showProgress(win, "Reading PDFs…");
-		let items = win.ZoteroPane.getSelectedItems().filter(item => item.isRegularItem());
+		let items = win.ZoteroPane.getSelectedItems().map(item => item.topLevelItem)
+	.filter((item, i, all) => item.isRegularItem() && all.indexOf(item) == i);
 		await Zotero.Items.loadDataTypes(items);
 		message = items.length ? await command(win, items) : "Select one or more papers first.";
 	}
